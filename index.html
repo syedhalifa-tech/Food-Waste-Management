@@ -1,0 +1,276 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodWaste Predictor | Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>🌱 FoodWaste Predictor</h1>
+        <p>Smart Food Management Dashboard</p>
+    </header>
+
+    <div class="container">
+
+        <aside class="sidebar">
+            <h2>Menu</h2>
+
+            <a href="#dashboard">🏠 Dashboard</a>
+            <a href="#food-management">🍽️ Food Management</a>
+			<a href="#recent-records">📋 Recent Food Records</a>
+            <a href="#demand-prediction">📊 Demand Prediction</a>
+            <a href="#waste-tracking">♻️ Waste Tracking</a>
+            <a href="#reports">📋 Reports</a>
+            <a href="#settings">⚙️ Settings</a>
+        </aside>
+
+        <main class="main">
+			<section class="section" id="dashboard">
+            <h2>Dashboard Overview</h2>
+            <p>Welcome to your Food Waste Management System.</p>
+			<div class="dashboard-filter">
+			    <label for="dashboardDate">Filter by Date:</label>
+			    <input type="date" id="dashboardDate">
+
+			    <button type="button" id="clearDateFilter">
+			        Clear Filter
+			    </button>
+			</div>
+            <div class="cards">
+
+                <div class="card">
+                    <h3>Total Food Prepared</h3>
+					<p id="totalPrepared">0</p>
+					
+                </div>
+
+                <div class="card">
+                    <h3>Total Food Sold</h3>
+					<p id="totalSold">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Food Wasted</h3>
+					<p id="totalWasted">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Waste Percentage</h3>
+					<p id="totalPercentage">0%</p> 
+                </div>
+
+            </div>
+			<div class="dashboard-export">
+			    <button type="button" id="exportDashboard">
+			        Download Dashboard Report
+			    </button>
+			</div>
+			<div class="charts-container">
+
+			    <div class="chart-card">
+			        <h3>Prepared vs Sold</h3>
+			        <canvas id="preparedSoldChart"></canvas>
+			    </div>
+
+			    <div class="chart-card">
+			        <h3>Food Waste Analysis</h3>
+			        <canvas id="foodWasteChart"></canvas>
+			    </div>
+
+			</div>
+
+
+			</section>
+
+			<section class="section" id="food-management">
+
+			    <h2>🍽️ Food Management</h2>
+			    <p>Enter your daily food details below.</p>
+
+			    <form id="foodForm">
+
+			        <div class="form-group">
+			            <label>Food Name</label>
+			            <input type="text" id="foodName"
+			                   placeholder="Example: Rice" required>
+			        </div>
+
+			        <div class="form-group">
+			            <label>Date</label>
+			            <input type="date" id="foodDate" required>
+			        </div>
+
+			        <div class="form-group">
+			            <label>Prepared Plates</label>
+			            <input type="number" id="foodPrepared"
+			                   placeholder="Enter prepared plates"
+			                   min="1" required>
+			        </div>
+
+			        <div class="form-group">
+			            <label>Sold Plates</label>
+			            <input type="number" id="foodSold"
+			                   placeholder="Enter sold plates"
+			                   min="0" required>
+			        </div>
+
+			        <button type="button" class="primary-btn"
+					id="saveFoodButton">
+			            Save Food Details
+			        </button>
+
+			    </form>
+
+			</section>
+			
+			<section class="section" id="recent-records">
+
+			    <h2>📋 Recent Food Records</h2>
+				
+				<div class="search-container">
+				    <input
+				        type="text"
+				        id="searchFood"
+				        placeholder="🔍 Search food by name..."
+				    >
+				</div>
+
+
+			    <table>
+			        <thead>
+			            <tr>
+			                <th>Food Name</th>
+			                <th>Date</th>
+			                <th>Prepared</th>
+			                <th>Sold</th>
+			                <th>Wasted</th>
+			            </tr>
+			        </thead>
+
+			        <tbody id="recordsTable">
+			        </tbody>
+			    </table>
+
+			</section>
+			
+			<section class="section" id="demand-prediction">
+
+			    <h2>📈 Demand Prediction</h2>
+
+			    <p>
+			        Estimate future food demand using previous sales records.
+			    </p>
+
+			    <div class="form-group">
+			        <label>Food Name</label>
+			        <input type="text" id="predictionFoodName"
+			               placeholder="Enter food name">
+			    </div>
+
+			    <button type="button" class="primary-btn"
+			            id="predictButton">
+			        Predict Demand
+			    </button>
+
+			    <div id="predictionResult">
+			        <h3>Prediction Result</h3>
+			        <p id="predictedDemand">No prediction yet.</p>
+			    </div>
+
+			</section>
+			
+			<section class="section" id="waste-tracking">
+
+			    <h2>♻️ Food Waste Tracking</h2>
+
+			    <p>Track food waste for each food item.</p>
+
+			    <table>
+			        <thead>
+			            <tr>
+			                <th>Food Name</th>
+			                <th>Prepared</th>
+			                <th>Sold</th>
+			                <th>Wasted</th>
+			                <th>Waste %</th>
+			            </tr>
+			        </thead>
+
+			        <tbody id="wasteTable">
+			        </tbody>
+			    </table>
+
+			</section>
+			
+			<section class="section" id="reports">
+
+			    <h2>📊 Food Waste Reports</h2>
+
+			    <p>Overall Food Management Summary</p>
+
+			    <div class="form-group">
+			        <h3>Total Records</h3>
+			        <p id="reportRecords">0</p>
+			    </div>
+
+			    <div class="form-group">
+			        <h3>Total Prepared Plates</h3>
+			        <p id="reportPrepared">0</p>
+			    </div>
+
+			    <div class="form-group">
+			        <h3>Total Sold Plates</h3>
+			        <p id="reportSold">0</p>
+			    </div>
+
+			    <div class="form-group">
+			        <h3>Total Wasted Plates</h3>
+			        <p id="reportWasted">0</p>
+			    </div>
+
+			</section>
+			
+			<section class="section" id="settings">
+
+			    <h2>⚙️ Settings</h2>
+
+			    <p>Manage your FoodWaste Predictor preferences.</p>
+
+			    <div class="form-group">
+			        <label>Dashboard Name</label>
+			        <input type="text" id="dashboardName"
+			               placeholder="Enter dashboard name">
+			    </div>
+
+			    <div class="form-group">
+			        <label>Default Food Category</label>
+			        <select id="foodCategory">
+			            <option value="All">All Categories</option>
+			            <option value="Breakfast">Breakfast</option>
+			            <option value="Lunch">Lunch</option>
+			            <option value="Dinner">Dinner</option>
+			            <option value="Snacks">Snacks</option>
+			        </select>
+			    </div>
+
+			    <button type="button" class="primary-btn"
+			            id="saveSettings">
+			        Save Settings
+			    </button>
+
+			    <p id="settingsMessage"></p>
+
+			</section>
+
+        </main>
+
+    </div>
+	<script src="js/script.js"></script>
+</body>
+</html>
